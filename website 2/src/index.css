@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Syne", system-ui, sans-serif;
+  --font-syne: "Syne", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-studio: #F8F9FA;
+  --color-obsidian: #0D0E12;
+  --color-surface: #FFFFFF;
+
+  --color-g-blue: #4285F4;
+  --color-g-red: #EA4335;
+  --color-g-yellow: #FBBC05;
+  --color-g-green: #34A853;
+}
+
+:root {
+  --g-blue: #4285F4;
+  --g-red: #EA4335;
+  --g-yellow: #FBBC05;
+  --g-green: #34A853;
+  --studio-bg: #F8F9FA;
+  --obsidian-bg: #0D0E12;
+  color-scheme: light;
+}
+
+html {
+  background-color: #F8F9FA;
+  color: #0D0E12;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: #F8F9FA;
+  color: #0D0E12;
+  overflow-x: clip;
+}
+
+/* Custom cursor desktop-only guard */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Signature Google 4-color gradient utilities */
+.g-gradient-text {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #EA4335 34%,
+    #FBBC05 68%,
+    #34A853 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.g-gradient-bg {
+  background: linear-gradient(
+    115deg,
+    #4285F4 0%,
+    #EA4335 35%,
+    #FBBC05 70%,
+    #34A853 100%
+  );
+}
+
+.g-gradient-bar {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0% 25%,
+    #EA4335 25% 50%,
+    #FBBC05 50% 75%,
+    #34A853 75% 100%
+  );
+}
+
+.g-gradient-bar-smooth {
+  background: linear-gradient(
+    90deg,
+    #4285F4 0%,
+    #EA4335 33%,
+    #FBBC05 66%,
+    #34A853 100%
+  );
+}
+
+/* HydroFlow-inspired tactile studio neo-brutalist card */
+.studio-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(13, 14, 18, 0.1);
+  box-shadow:
+    0 1px 2px rgba(13, 14, 18, 0.04),
+    0 18px 42px -24px rgba(13, 14, 18, 0.16);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.studio-card:hover {
+  border-color: rgba(13, 14, 18, 0.2);
+  box-shadow:
+    0 4px 10px rgba(13, 14, 18, 0.05),
+    0 26px 54px -24px rgba(13, 14, 18, 0.22);
+}
+
+.obsidian-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.studio-grid-subtle {
+  background-image:
+    radial-gradient(rgba(13, 14, 18, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* 3D perspective stage for NeuralArtifact */
+.neural-stage {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.neural-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Infinite marquee keyframe (GPU accelerated) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Subtle pulsing status indicator */
+@keyframes status-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.status-ping {
+  animation: status-ring 2.1s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .status-ping {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8F9FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 14, 18, 0.22);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 14, 18, 0.42);
+}
